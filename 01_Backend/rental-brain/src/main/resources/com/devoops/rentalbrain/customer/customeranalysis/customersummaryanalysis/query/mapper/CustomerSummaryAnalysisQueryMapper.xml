@@ -9,24 +9,26 @@
     <select id="countTotalCustomers" resultType="int">
         SELECT
                COUNT(*)
-        FROM customer
-        WHERE is_deleted='N'
+          FROM customer
+         WHERE is_deleted='N'
     </select>
 
     <!-- 세그먼트별 고객 수 -->
     <select id="countCustomersBySegmentId" resultType="int">
-        SELECT COUNT(*)
-        FROM customer
-        WHERE is_deleted='N'
-        AND segment_id = #{segmentId}
+        SELECT
+               COUNT(*)
+          FROM customer
+         WHERE is_deleted='N'
+           AND segment_id = #{segmentId}
     </select>
 
     <!-- 거래 고객 수(잠재+블랙리스트 제외) -->
     <select id="countTradeCustomers" resultType="int">
-        SELECT COUNT(*)
-        FROM customer
-        WHERE is_deleted='N'
-        AND segment_id IN (2, 3, 4, 5, 7)
+        SELECT
+               COUNT(*)
+          FROM customer
+         WHERE is_deleted='N'
+           AND segment_id IN (2, 3, 4, 5, 7)
     </select>
 
 

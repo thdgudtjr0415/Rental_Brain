@@ -23,7 +23,7 @@ public class SegmentRebuildJob implements Job {
         log.info("[세그먼트 배치 시작] 고객 세그먼트 자동 보정 작업을 시작합니다.");
 
         try {
-            // ✅ touched + 우선순위 적용된 단일 실행
+            // touched + 우선순위 적용된 단일 실행
             Map<String, Integer> result =
                     segmentRebuildBatchService.runWithPriorityOnce();
 
