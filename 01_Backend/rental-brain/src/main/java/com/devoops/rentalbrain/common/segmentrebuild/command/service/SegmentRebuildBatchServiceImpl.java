@@ -45,7 +45,7 @@ public class SegmentRebuildBatchServiceImpl implements SegmentRebuildBatchServic
     }
 
     /*
-     * ✅ 권장: 우선순위 + touched 공유로 "한 배치 실행 당 고객 1회 이동" 보장.
+     * touched 공유로 "한 배치 실행 당 고객 1회 이동" 보장.
      * 우선순위:
      * 1) 이탈위험 → 블랙리스트
      * 2) 고객 → 이탈위험

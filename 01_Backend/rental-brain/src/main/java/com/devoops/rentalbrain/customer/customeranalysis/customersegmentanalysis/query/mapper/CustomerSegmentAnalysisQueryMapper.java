@@ -88,4 +88,7 @@ public interface CustomerSegmentAnalysisQueryMapper {
     int countRiskCustomersAtMonth(
             @Param("monthEndExclusive") String monthEndExclusive
     );
+
+    // 병목 현상 줄이기
+    CustomerSegmentDetailCardDTO getSegmentDetailCard(@Param("segmentId") long segmentId);
 }
