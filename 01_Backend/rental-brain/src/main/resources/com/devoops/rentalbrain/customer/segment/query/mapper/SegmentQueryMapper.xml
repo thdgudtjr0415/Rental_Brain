@@ -53,7 +53,7 @@
         WHERE A.ID = #{segmentId}
     </select>
 
-    <!-- ✅ 세그먼트에 속한 고객 목록 -->
+    <!-- 세그먼트에 속한 고객 목록 -->
     <select id="selectCustomersBySegmentId"
             resultType="com.devoops.rentalbrain.customer.segment.query.dto.SegmentQueryDetailDTO$SegmentCustomerDTO">
         SELECT

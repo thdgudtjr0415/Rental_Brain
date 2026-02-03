@@ -23,7 +23,8 @@ public class SegmentQueryServiceImpl implements SegmentQueryService{
     // 세그먼트 목록 조회
     @Override
     public List<SegmentQueryListDTO> selectSegmentList(String segmentName) {
-        List<SegmentQueryListDTO> list = segmentQueryMapper.selectSegmentList(segmentName);
+        List<SegmentQueryListDTO> list
+                = segmentQueryMapper.selectSegmentList(segmentName);
 
         log.info("세그먼트 목록 조회 - 갯수: {}개", list.size());
         return list;
