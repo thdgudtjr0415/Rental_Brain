@@ -13,13 +13,14 @@
         FROM customer
         WHERE is_deleted = 'N'
     </select>
-
+    <!-- 전체 고객수 -->
     <select id="countTotalCustomers" resultType="int">
         SELECT COUNT(*)
         FROM customer
         WHERE is_deleted = 'N'
     </select>
 
+    <!-- 현재 이탈 위험 고객 수 -->
     <select id="countCurrentRiskCustomers" resultType="int">
         SELECT COUNT(*)
         FROM customer
