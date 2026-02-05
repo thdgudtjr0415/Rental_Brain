@@ -539,18 +539,22 @@ const fetchSatisfactionDist = async () => {
   }
 };
 
-const fetchTopKeywords = async ()=>{
-  try{
-    const res = await getTopKeywords(month.value);
-    console.log(res);
-    insightSections.value = buildInsightSections(res.data);
-  } catch(e){
-    console.error("인사이트 키워드 조회 실패", e);
-  }
-}
+// const fetchTopKeywords = async ()=>{
+//   try{
+//     const res = await getTopKeywords(month.value);
+//     console.log(res);
+//     insightSections.value = buildInsightSections(res.data);
+//   } catch(e){
+//     console.error("인사이트 키워드 조회 실패", e);
+//   }
+// }
+
+// const fetchAll = async () => {
+//   await Promise.all([fetchKpi(), fetchSatisfactionDist(), fetchTopKeywords()]);
+// };
 
 const fetchAll = async () => {
-  await Promise.all([fetchKpi(), fetchSatisfactionDist(), fetchTopKeywords()]);
+  await Promise.all([fetchKpi(), fetchSatisfactionDist()]);
 };
 
 onMounted(fetchAll);

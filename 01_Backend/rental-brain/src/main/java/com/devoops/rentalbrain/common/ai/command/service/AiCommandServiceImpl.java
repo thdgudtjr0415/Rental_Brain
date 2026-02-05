@@ -79,20 +79,6 @@ public class AiCommandServiceImpl implements AiCommandService {
                             .build()
             );
 
-//            List<String> keywords = llmResult.getKeywords();
-//
-//            List<CsWordDocument> documents = keywords.stream()
-//                    .map(keyword -> CsWordDocument.builder()
-//                            .docId(docId)
-//                            .chunkId(chunkId)
-//                            .keyword(keyword)
-//                            .keywordText(keyword)
-//                            .count(1) // 기본값, 필요 시 후처리 가능
-//                            .createdAt(LocalDateTime.now())
-//                            .build()
-//                    )
-//                    .toList();
-
             String outputText = response.output().stream()
                     .flatMap(item -> item.message().stream())
                     .flatMap(message -> message.content().stream())
@@ -183,37 +169,21 @@ public class AiCommandServiceImpl implements AiCommandService {
             List<Float> vector = embed(embeddingDTO.getText());
 
             Map<String, Object> doc = new HashMap<>();
-            doc.put("chunkId", embeddingDTO.getChunkId());
-            doc.put("text", embeddingDTO.getText());
-            doc.put("embedding", vector);
-            doc.put("source", embeddingDTO.getSource());
-            doc.put("sourceId", embeddingDTO.getSourceId());
-            doc.put("customerId", embeddingDTO.getCustomerId());
-            doc.put("segments", embeddingDTO.getSegments());
-            doc.put("sentiment", sentimentDTO.getSentiment());
-            doc.put("score", embeddingDTO.getScore());
-            doc.put("category", embeddingDTO.getCategory());
-            doc.put("priority", embeddingDTO.getPriority());
-            doc.put("status", embeddingDTO.getStatus());
+            doc.put("metadata", Map.of(
+                    "createdAt", embeddingDTO.getCreateAt(),
+                    "sentiment", sentimentDTO.getSentiment(),
+                    "category", embeddingDTO.getCategory()
+            ));
             doc.put("vocab", sentimentDTO.getVocab());
-            doc.put("createAt", embeddingDTO.getCreateAt());
-            log.info("indexOneDocument: {}", doc);
+            doc.put("embedding", vector);
+            doc.put("text", embeddingDTO.getText());
+            doc.put("chunkId", embeddingDTO.getChunkId());
 
             openSearchVectorRepository.upsertChunk(embeddingDTO.getChunkId(), doc);
+            log.info("indexOneDocument: {}", doc);
         }
     }
 
-    //    public List<String> retrieveTopK(String question, int k) throws IOException {
-//        List<Float> qVec = embed(question);
-//        SearchResponse<Map> res = openSearchVectorRepository.knnSearch(qVec, k);
-//
-//        List<String> texts = new ArrayList<>();
-//        res.hits().hits().forEach(hit -> {
-//            Map src = hit.source();
-//            if (src != null && src.get("text") != null) texts.add(String.valueOf(src.get("text")));
-//        });
-//        return texts;
-//    }
     public List<String> retrieveTopK(String question, Map<String, Object> filter, int k) throws IOException {
         List<Float> qVec = embed(question);
 

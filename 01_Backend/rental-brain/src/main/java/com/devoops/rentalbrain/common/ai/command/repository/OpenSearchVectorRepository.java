@@ -188,7 +188,7 @@ public class OpenSearchVectorRepository {
                                 )
                                 .aggregations("top_vocab", a -> a
                                         .terms(t -> t
-                                                .field("vocab")
+                                                .field("vocab.keyword")
                                                 .size(size)
                                         )
                                 ),
