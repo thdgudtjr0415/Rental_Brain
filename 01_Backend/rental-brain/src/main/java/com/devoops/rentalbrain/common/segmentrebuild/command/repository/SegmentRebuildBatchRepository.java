@@ -445,6 +445,15 @@ public interface SegmentRebuildBatchRepository extends JpaRepository<Customerlis
               WHERE ct.cum_id = c.id
                 AND ct.status = 'T'
           )
+          
+          -- 만료 1~3개월 임박이면 복귀 금지
+          AND NOT EXISTS (
+                  SELECT 1 FROM `contract` ct
+                  WHERE ct.cum_id = c.id
+                    AND DATE_ADD(ct.start_date, INTERVAL ct.contract_period MONTH)
+                        BETWEEN DATE_ADD(CURDATE(), INTERVAL 1 MONTH)
+                            AND DATE_ADD(CURDATE(), INTERVAL 3 MONTH)
+              )
 
           -- 연체 있으면 복귀 금지(1일 이상)
           AND NOT EXISTS (
