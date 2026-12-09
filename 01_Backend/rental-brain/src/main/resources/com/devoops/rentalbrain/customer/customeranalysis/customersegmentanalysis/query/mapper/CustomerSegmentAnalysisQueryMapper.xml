@@ -142,7 +142,10 @@
         A.NAME AS segmentName,
         COALESCE(COUNT(DISTINCT B.id), 0) AS customerCount,
         COALESCE(SUM(C.total_amount), 0) AS totalTradeAmount,
-        COALESCE(ROUND(C.total_amount), 0) / COUNT(DISTINCT B.id) AS avgTradeAmount
+        CASE
+        WHEN COUNT(DISTINCT B.id) = 0 THEN 0
+        ELSE ROUND(COALESCE(SUM(C.total_amount), 0) / COUNT(DISTINCT B.id), 1)
+        END AS avgTradeAmount
         FROM segment A
         LEFT JOIN customer B ON B.segment_id = A.id
         LEFT JOIN contract C ON C.cum_id = B.id
@@ -272,13 +275,16 @@
 
         FROM
         (
-        <!--  기존 getSegmentDetailBase 그대로 복붙 (수정 안 함) -->
+        <!--  고객 수 · 총 거래금액 · 평균 거래금액 집계 (고객이 없으면 평균 0) -->
         SELECT
         A.ID AS segmentId,
         A.NAME AS segmentName,
         COALESCE(COUNT(DISTINCT B.id), 0) AS customerCount,
         COALESCE(SUM(C.total_amount), 0) AS totalTradeAmount,
-        COALESCE(ROUND(C.total_amount), 0) / COUNT(DISTINCT B.id) AS avgTradeAmount
+        CASE
+        WHEN COUNT(DISTINCT B.id) = 0 THEN 0
+        ELSE ROUND(COALESCE(SUM(C.total_amount), 0) / COUNT(DISTINCT B.id), 1)
+        END AS avgTradeAmount
         FROM segment A
         LEFT JOIN customer B ON B.segment_id = A.id
         LEFT JOIN contract C ON C.cum_id = B.id

@@ -225,7 +225,7 @@ public interface SegmentRebuildBatchRepository extends JpaRepository<Customerlis
       AND c.id NOT IN (:excludeIds)
 
     HAVING (hasTermination + hasExpiring13m + hasOverdueLt3m + hasLowSat + hasEndedWithin3m) > 0
-        """, nativeQuery = true)
+    """, nativeQuery = true)
     List<RiskTargetRow> findToRiskTargetsExcluding(@Param("excludeIds") List<Long> excludeIds);
 
     @Transactional
@@ -445,6 +445,25 @@ public interface SegmentRebuildBatchRepository extends JpaRepository<Customerlis
               WHERE ct.cum_id = c.id
                 AND ct.status = 'T'
           )
+        
+          -- 만료 1~3개월 임박이면 복귀 금지
+          AND NOT EXISTS (
+                  SELECT 1 FROM `contract` ct
+                  WHERE ct.cum_id = c.id
+                    AND DATE_ADD(ct.start_date, INTERVAL ct.contract_period MONTH)
+                        BETWEEN DATE_ADD(CURDATE(), INTERVAL 1 MONTH)
+                            AND DATE_ADD(CURDATE(), INTERVAL 3 MONTH)
+              )
+      
+        -- 최근 3개월 평균 별점 2.5 이하면 복귀 금지
+              AND NOT EXISTS (
+                  SELECT 1
+                  FROM feedback f
+                  WHERE f.cum_id = c.id
+                    AND f.star IS NOT NULL
+                    AND f.create_date >= DATE_SUB(NOW(), INTERVAL 3 MONTH)
+                  HAVING AVG(f.star) <= 2.5
+              )
 
           -- 연체 있으면 복귀 금지(1일 이상)
           AND NOT EXISTS (

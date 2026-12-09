@@ -207,40 +207,7 @@ public class CustomerSegmentAnalysisQueryServiceImpl implements CustomerSegmentA
 
         return customerSegmentAnalysisQueryMapper.getSegmentTradeChart(from, to);
     }
-////     세그먼트 상세 카드
-//    @Override
-//    public CustomerSegmentDetailCardDTO getSegmentDetailCard(long segmentId) {
-//
-//        CustomerSegmentDetailCardDTO card =
-//                customerSegmentAnalysisQueryMapper.getSegmentDetailBase(segmentId);
-//
-//        if (card == null) {
-//            return CustomerSegmentDetailCardDTO.builder()
-//                    .segmentId(segmentId)
-//                    .segmentName("-")
-//                    .customerCount(0)
-//                    .totalTradeAmount(0)
-//                    .avgTradeAmount(0)
-//                    .avgSatisfaction(0)
-//                    .topItemName("-")
-//                    .topSupport("-")
-//                    .topFeedback("-")
-//                    .build();
-//        }
-//
-//        Double avgStar = customerSegmentAnalysisQueryMapper.getSegmentAvgStar(segmentId);
-//        String topItem = customerSegmentAnalysisQueryMapper.getTopItemName(segmentId);
-//        String topSupport = customerSegmentAnalysisQueryMapper.getTopSupport(segmentId);
-//        String topFeedback = customerSegmentAnalysisQueryMapper.getTopFeedback(segmentId);
-//
-//        card.setAvgSatisfaction(avgStar == null ? 0.0 : avgStar);
-//        card.setTopItemName((topItem == null || topItem.isBlank()) ? "-" : topItem);
-//        card.setTopSupport((topSupport == null || topSupport.isBlank()) ? "-" : topSupport);
-//        card.setTopFeedback((topFeedback == null || topFeedback.isBlank()) ? "-" : topFeedback);
-//
-//        return card;
-//    }
-    // 개선사항 진행중
+
     // 세그먼트 상세 카드
     @Override
     public CustomerSegmentDetailCardDTO getSegmentDetailCard(long segmentId) {
