@@ -20,7 +20,7 @@
 | 구분 | 내용 |
 | --- | --- |
 | 프로젝트 기간 | 2025.11.17 ~ 2026.01.09 (한화시스템 BEYOND SW 캠프 최종 프로젝트) |
-| 개선 기간 | 2026.01 ~ (종료 후 개인 작업) |
+| 개선 기간 | 2026.01.10 ~ (종료 후 개인 작업) |
 | 팀 구성 | 6명, **팀장 · 백엔드** |
 | 팀 원본 | [백엔드](https://github.com/DevOops-final-be19/DevOops-Rental-Brain-Backend) · [프론트엔드](https://github.com/DevOops-final-be19/DevOops-Rental-Brain-Frontend) |
 | 제 기여 이력 | [커밋 보기](https://github.com/DevOops-final-be19/DevOops-Rental-Brain-Backend/commits?author=thdgudtjr0415) |
