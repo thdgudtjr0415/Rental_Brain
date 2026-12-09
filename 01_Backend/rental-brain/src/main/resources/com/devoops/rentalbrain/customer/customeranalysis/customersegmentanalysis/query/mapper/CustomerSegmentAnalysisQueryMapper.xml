@@ -142,7 +142,7 @@
         A.NAME AS segmentName,
         COALESCE(COUNT(DISTINCT B.id), 0) AS customerCount,
         COALESCE(SUM(C.total_amount), 0) AS totalTradeAmount,
-        COALESCE(ROUND(C.total_amount), 0) / COUNT(DISTINCT B.id) AS avgTradeAmount
+        COALESCE(ROUND(SUM(C.total_amount)), 0) / COUNT(DISTINCT B.id) AS avgTradeAmount
         FROM segment A
         LEFT JOIN customer B ON B.segment_id = A.id
         LEFT JOIN contract C ON C.cum_id = B.id
@@ -278,7 +278,7 @@
         A.NAME AS segmentName,
         COALESCE(COUNT(DISTINCT B.id), 0) AS customerCount,
         COALESCE(SUM(C.total_amount), 0) AS totalTradeAmount,
-        COALESCE(ROUND(C.total_amount), 0) / COUNT(DISTINCT B.id) AS avgTradeAmount
+        COALESCE(ROUND(SUM(C.total_amount)), 0) / COUNT(DISTINCT B.id) AS avgTradeAmount
         FROM segment A
         LEFT JOIN customer B ON B.segment_id = A.id
         LEFT JOIN contract C ON C.cum_id = B.id
