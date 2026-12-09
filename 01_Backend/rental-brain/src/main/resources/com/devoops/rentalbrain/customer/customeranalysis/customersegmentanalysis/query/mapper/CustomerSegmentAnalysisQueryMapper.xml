@@ -275,7 +275,7 @@
 
         FROM
         (
-        <!--  기존 getSegmentDetailBase 그대로 복붙 (수정 안 함) -->
+        <!--  고객 수 · 총 거래금액 · 평균 거래금액 집계 (고객이 없으면 평균 0) -->
         SELECT
         A.ID AS segmentId,
         A.NAME AS segmentName,
